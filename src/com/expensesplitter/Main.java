@@ -4,10 +4,15 @@ import com.expensesplitter.model.*;
 import com.expensesplitter.service.SettlementService;
 import com.expensesplitter.service.NotificationService;
 import com.expensesplitter.exception.ExpenseSplitterException;
+import com.expensesplitter.util.DatabaseInitializer;
+import com.expensesplitter.dao.PersonDAO;
+import com.expensesplitter.dao.SessionDAO;
+import com.expensesplitter.dao.ExpenseDAO;
 
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Scanner;
+import java.sql.SQLException;
 
 /**
  * Main class to demonstrate the expense splitter system.
@@ -16,23 +21,30 @@ public class Main {
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         try {
+            // Initialize database
+            DatabaseInitializer.initialize();
+
             System.out.print("Enter session name: ");
             String sessionName = scanner.nextLine();
 
             // Create session
             Session session = new Session("session1", sessionName);
+            SessionDAO sessionDAO = new SessionDAO();
+            sessionDAO.save(session);
 
             System.out.print("Enter number of participants: ");
             int numParticipants = scanner.nextInt();
             scanner.nextLine(); // consume newline
 
             List<Person> participants = new ArrayList<>();
+            PersonDAO personDAO = new PersonDAO();
             for (int i = 1; i <= numParticipants; i++) {
                 System.out.print("Enter name for participant " + i + ": ");
                 String name = scanner.nextLine();
                 Person person = new Person(String.valueOf(i), name);
                 participants.add(person);
                 session.addParticipant(person);
+                personDAO.save(person);
             }
 
             // Start session
@@ -61,8 +73,10 @@ public class Main {
                 System.out.print("Enter description: ");
                 String description = scanner.nextLine();
 
-                Expense expense = new Expense("exp" + expenseId++, payer, amount, description);
+                Expense expense = new Expense("exp" + expenseId++, session.getId(), payer, amount, description);
                 session.addExpense(expense);
+                ExpenseDAO expenseDAO = new ExpenseDAO();
+                expenseDAO.save(expense);
                 System.out.println("Expense added.");
             }
 
@@ -70,6 +84,7 @@ public class Main {
 
             // End session
             session.endSession();
+            sessionDAO.update(session);
             System.out.println("Session ended.");
 
             // Calculate settlements
@@ -85,7 +100,7 @@ public class Main {
 
             System.out.println("All settled!");
 
-        } catch (ExpenseSplitterException | InterruptedException e) {
+        } catch (ExpenseSplitterException | InterruptedException | SQLException e) {
             System.err.println("Error: " + e.getMessage());
             e.printStackTrace();
         } finally {

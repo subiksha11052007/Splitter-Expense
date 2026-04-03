@@ -7,13 +7,15 @@ import java.time.LocalDateTime;
  */
 public class Expense {
     private String id;
+    private String sessionId;
     private Person payer;
     private double amount;
     private String description;
     private LocalDateTime timestamp;
 
-    public Expense(String id, Person payer, double amount, String description) {
+    public Expense(String id, String sessionId, Person payer, double amount, String description) {
         this.id = id;
+        this.sessionId = sessionId;
         this.payer = payer;
         this.amount = amount;
         this.description = description;
@@ -22,6 +24,10 @@ public class Expense {
 
     public String getId() {
         return id;
+    }
+
+    public String getSessionId() {
+        return sessionId;
     }
 
     public Person getPayer() {
@@ -42,6 +48,6 @@ public class Expense {
 
     @Override
     public String toString() {
-        return "Expense{id='" + id + "', payer=" + payer.getName() + ", amount=" + amount + ", description='" + description + "', timestamp=" + timestamp + "}";
+        return "Expense{id='" + id + "', sessionId='" + sessionId + "', payer=" + payer.getName() + ", amount=" + amount + ", description='" + description + "', timestamp=" + timestamp + "}";
     }
 }

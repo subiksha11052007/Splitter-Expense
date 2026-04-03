@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Splitter - Session Mode</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>💰 Expense Splitter</h1>
+            <p>Session-Based Expense Management</p>
+        </header>
+
+        <!-- Session Setup Section -->
+        <div id="setupSection" class="section active">
+            <h2>Create New Session</h2>
+            <form id="sessionForm">
+                <div class="form-group">
+                    <label for="sessionName">Session Name:</label>
+                    <input type="text" id="sessionName" placeholder="e.g., Outing Day" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="numParticipants">Number of Participants:</label>
+                    <input type="number" id="numParticipants" min="2" max="10" placeholder="2-10" required>
+                </div>
+
+                <button type="button" class="btn-primary" onclick="setupParticipants()">Next →</button>
+            </form>
+        </div>
+
+        <!-- Participants Setup Section -->
+        <div id="participantsSection" class="section">
+            <h2>Add Participants</h2>
+            <div id="participantsList"></div>
+            <button type="button" class="btn-primary" onclick="confirmParticipants()">Start Tracking →</button>
+            <button type="button" class="btn-secondary" onclick="goBack('setupSection')">← Back</button>
+        </div>
+
+        <!-- Expense Tracking Section -->
+        <div id="trackingSection" class="section">
+            <div class="tracking-header">
+                <h2>Track Expenses</h2>
+                <p id="sessionStatus">Session: <span id="sessionNameDisplay"></span></p>
+            </div>
+
+            <div class="expense-form">
+                <h3>Add New Expense</h3>
+                <form id="expenseForm">
+                    <div class="form-group">
+                        <label for="payer">Who Paid?</label>
+                        <select id="payer" required></select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="amount">Amount (₹):</label>
+                        <input type="number" id="amount" min="0" step="0.01" placeholder="0.00" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description:</label>
+                        <input type="text" id="description" placeholder="e.g., Lunch, Tickets, Transport" required>
+                    </div>
+
+                    <button type="button" class="btn-primary" onclick="addExpense()">Add Expense</button>
+                </form>
+            </div>
+
+            <!-- Expenses List -->
+            <div class="expenses-list">
+                <h3>📋 Expenses Added</h3>
+                <div id="expensesList"></div>
+            </div>
+
+            <!-- Summary -->
+            <div class="summary-box">
+                <p>Total Expenses: <strong id="totalExpenses">₹0.00</strong></p>
+                <p>Per Person Share: <strong id="perShare">₹0.00</strong></p>
+            </div>
+
+            <!-- Actions -->
+            <div class="actions">
+                <button type="button" class="btn-success" onclick="settleExpenses()">💚 Settle All</button>
+                <button type="button" class="btn-secondary" onclick="goBack('participantsSection')">← Back</button>
+            </div>
+        </div>
+
+        <!-- Settlement Section -->
+        <div id="settlementSection" class="section">
+            <h2>Settlement Complete ✅</h2>
+            <div class="settlement-details">
+                <h3>Here's who pays whom:</h3>
+                <div id="settlementResults"></div>
+            </div>
+
+            <div class="participant-balances">
+                <h3>Participant Balances:</h3>
+                <div id="balancesTable"></div>
+            </div>
+
+            <div class="actions">
+                <button type="button" class="btn-primary" onclick="newSession()">🆕 New Session</button>
+                <button type="button" class="btn-secondary" onclick="print()">🖨️ Print Settlement</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
